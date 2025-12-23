@@ -1,0 +1,62 @@
+# 快手小程序项目 .gitignore
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# IDE 和编辑器文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 日志文件
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 依赖目录
+node_modules/
+
+# 构建输出目录
+dist/
+build/
+miniprogram_dist/
+
+# 缓存文件
+.cache/
+.parcel-cache/
+
+# 环境变量文件
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# 临时文件
+*.tmp
+*.temp
+
+# 压缩文件
+*.zip
+*.tar.gz
+*.rar
+
+# 图片和媒体文件（如果需要忽略）
+# *.jpg
+# *.png
+# *.gif
+# *.mp4
+
+# 测试覆盖率文件
+coverage/
+.nyc_output/
+
+# 包管理器锁文件（根据项目需要选择是否忽略）
+# package-lock.json
+# yarn.lock

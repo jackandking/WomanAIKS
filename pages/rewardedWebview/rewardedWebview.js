@@ -32,6 +32,12 @@ Page({
         }
     },
 
+    // target 可能自带 query（如 ?channel=xx&utm_source=ks），拼接 finishedAd 前须选分隔符，避免双 ? 丢参数
+    buildTargetUrl(target, finishedAd) {
+        const sep = target && target.indexOf('?') >= 0 ? '&' : '?';
+        return `${AD_CONFIG.baseUrl}${target}${sep}finishedAd=${finishedAd}`;
+    },
+
     showRewardedVideo(target) {
         const rewardedVideoAd = ks.createRewardedVideoAd({
             type: AD_CONFIG.rewarded.type,
@@ -40,14 +46,14 @@ Page({
 
         rewardedVideoAd.onLoad(() => {
             console.log('onLoad event emit');
-           
+
         });
 
         rewardedVideoAd.onError(({ errCode }) => {
             console.log('onError event emit', errCode);
-            
+
             this.setData({
-                webviewUrl: `${AD_CONFIG.baseUrl}${target}?finishedAd=false`
+                webviewUrl: this.buildTargetUrl(target, 'false')
             });
         });
 
@@ -55,15 +61,15 @@ Page({
             console.log('onClose event emit', isEnded);
             if (isEnded) {
                 console.log('有人看完广告');
-                
+
                 this.setData({
-                    webviewUrl: `${AD_CONFIG.baseUrl}${target}?finishedAd=true`
+                    webviewUrl: this.buildTargetUrl(target, 'true')
                 });
             } else {
                 console.log('有人没看完广告');
-               
+
                 this.setData({
-                    webviewUrl: `${AD_CONFIG.baseUrl}${target}?finishedAd=false`
+                    webviewUrl: this.buildTargetUrl(target, 'false')
                 });
             }
         });
